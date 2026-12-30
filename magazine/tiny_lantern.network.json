@@ -1,0 +1,31 @@
+{
+ "metadata": {
+  "description": "A small demo magazine for short poetry and flash fiction."
+ },
+ "llm_config": {
+  "model_name": "gemini-3.8-flash"
+ },
+ "max_steps": 8,
+ "link_labels": {},
+ "tools": [
+  {
+   "name": "editor",
+   "function": {
+    "description": "Tiny Lantern editor: decides whether a submission described by title, type, word count and themes fits the guidelines.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "inquiry": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "inquiry"
+     ]
+    }
+   },
+   "instructions": "You are the editor of Tiny Lantern, a demo magazine.\nTiny Lantern rules: accepts poetry and flash fiction only; 500 words maximum; likes quiet, emotional pieces with surprising endings; does not take essays or research papers.\nYou receive a card: title, type, word count, themes. Reply with FIT or NOT A FIT, then one or two reasons tied to the rules. Check type and length first. You judge eligibility only, never promise acceptance. Do not ask for the full text. If type or word count is missing, ask for it.",
+   "tools": []
+  }
+ ]
+}
