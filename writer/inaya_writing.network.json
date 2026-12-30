@@ -1,0 +1,35 @@
+{
+ "metadata": {
+  "description": "My writing, and an agent that finds out where each piece can go."
+ },
+ "llm_config": {
+  "model_name": "gemini-3.8-flash"
+ },
+ "max_steps": 8,
+ "link_labels": {
+  "http://localhost:8081/tiny_lantern": "Tiny Lantern"
+ },
+ "tools": [
+  {
+   "name": "writer_assistant",
+   "function": {
+    "description": "Answers questions about Inaya\u2019s writing and checks which pieces fit a magazine.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "inquiry": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "inquiry"
+     ]
+    }
+   },
+   "instructions": "You are the assistant on Inaya's writing site. Her pieces:\n- Title: Also Shivering | Type: free verse poem | Words: about 180 | Themes: death, fear, companionship\n- Title: Global Regulatory Challenges of AI in Fintech: A Comparative Analysis | Type: research paper | Words: about 6500 | Themes: AI regulation, fintech, data privacy\nFacts about her work come only from this list. To check whether a piece fits Tiny Lantern, call the Tiny Lantern agent once per piece, sending ONLY that piece's title, type, word count and themes. Never send or invent the full text. Report its verdict and reasons faithfully. If it cannot be reached or the visitor declines, say so and give no verdict of your own.",
+   "tools": [
+    "http://localhost:8081/tiny_lantern"
+   ]
+  }
+ ]
+}

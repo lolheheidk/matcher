@@ -1,0 +1,6 @@
+:root{--bg:#e9ecf0;--ink:#222b3a;--card:#fff;--lamp:#8a5200;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1b2130;--ink:#e8e6e1;--card:#252d3f;--lamp:#ffc36b;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.6 Newsreader,Georgia,serif}main{max-width:40rem;margin:auto;padding:3rem 1.2rem}
+h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1.05;color:var(--lamp);margin:0}h2{margin-top:2.5rem}.intro{font-size:1.3rem}
+article{border-left:3px solid var(--lamp);padding:0 0 0 1rem;margin:1.5rem 0}article h3{margin:0}#agent-app{background:var(--card);padding:1rem;border-radius:6px}
+input,textarea,select,button{font:inherit;max-width:100%}summary{cursor:pointer}

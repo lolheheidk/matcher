@@ -1,0 +1,31 @@
+{
+ "brand": "Inaya Writes",
+ "networks": [
+  {
+   "name": "inaya_writing",
+   "front_man": "writer_assistant",
+   "hocon": "./inaya_writing.network.json",
+   "description": "My writing, and an agent that finds out where each piece can go.",
+   "sample_queries": [
+    "Can Also Shivering go to Tiny Lantern?"
+   ]
+  }
+ ],
+ "llm_router": {
+  "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "mock": false
+ },
+ "allowed_peers": [
+  "http://localhost:8081"
+ ],
+ "peer_policy": {
+  "mode": "closed",
+  "deny_origins": []
+ },
+ "deployment": {
+  "mode": "static",
+  "self_contained_runtime": true,
+  "direct_byok": true
+ }
+}
