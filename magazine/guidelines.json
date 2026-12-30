@@ -1,0 +1,8 @@
+{
+ "name": "Tiny Lantern",
+ "types": [
+  "poem",
+  "flash fiction"
+ ],
+ "max_words": 500
+}
