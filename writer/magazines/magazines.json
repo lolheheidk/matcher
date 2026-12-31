@@ -1,0 +1,67 @@
+[
+ {
+  "name": "Tiny Lantern (demo magazine)",
+  "url": "https://lantern-sooty-beta.vercel.app/",
+  "checked": "30 Dec 2026",
+  "types": {
+   "poem": [
+    0,
+    500
+   ],
+   "flash fiction": [
+    0,
+    500
+   ]
+  },
+  "note": "A made-up magazine for this demo."
+ },
+ {
+  "name": "Litro (UK)",
+  "url": "https://www.litromagazine.com/submit-your-work/",
+  "checked": "30 Dec 2026",
+  "types": {
+   "poem": null,
+   "flash fiction": [
+    0,
+    1000
+   ],
+   "short story": [
+    0,
+    5000
+   ],
+   "essay": [
+    0,
+    2000
+   ]
+  },
+  "note": "Unpublished work only. Up to 3 poems of around 40 lines each. Stories are ideally around 3000 words."
+ },
+ {
+  "name": "The Bombay Review",
+  "url": "https://thebombayreview.com/submit/",
+  "checked": "30 Dec 2026",
+  "types": {
+   "poem": null,
+   "short story": [
+    1500,
+    6000
+   ],
+   "essay": [
+    1500,
+    6000
+   ]
+  },
+  "note": "Up to 5 poems. Essays must be literary or cultural, not academic or journalism. Longer pieces are occasionally accepted."
+ },
+ {
+  "name": "gulmohur quarterly (India)",
+  "url": "https://www.gulmohurquarterly.com/",
+  "checked": "30 Dec 2026",
+  "types": {
+   "poem": null,
+   "short story": null,
+   "essay": null
+  },
+  "note": "Unpublished, original Indian writing and translations. No word limit. Up to 4 poems."
+ }
+]
