@@ -7,13 +7,14 @@
 <p id="own" hidden>Copy these from the magazine’s page: <input id="ot" placeholder="Types, e.g. poem, essay" aria-label="Accepted types"> <input id="ox" type="number" placeholder="Max words" aria-label="Maximum words"></p>
 <p><button id="go" type="button">Check fit</button></p><div id="out" role="status"></div>
 <h2>Example: my own pieces</h2><article><h3>Also Shivering</h3><p>Free verse poem, about 180 words. Themes: death, fear, companionship.</p></article><article><h3>Global Regulatory Challenges of AI in Fintech: A Comparative Analysis</h3><p>Research paper, about 6500 words. Themes: AI regulation, fintech, data privacy.</p></article>
-<h2>Ask the agent</h2><p>Try: <q>Can Also Shivering go to Tiny Lantern?</q></p><p id="status" role="status">Connecting…</p>
+<h2>Ask the agent</h2><p>Try: <q>Where can a 180-word poem go?</q></p><p id="status" role="status">Connecting…</p>
 <div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="agents"></div><details><summary>AI model settings</summary><div data-ns-slot="settings"></div></details><div data-ns-slot="chat"></div></div>
 </main><script type="module">
 const s=document.getElementById("status"),base=new URL("./",location.href).href;
 try{const {boot}=await import("./runtime/index.js");await boot("#agent-app",{originUrl:base,sandboxWorkerUrl:base+"runtime/sandbox-worker.js"});s.textContent="Agent ready. Add your key in AI model settings if asked.";}
 catch(e){console.error(e);s.textContent="The agent could not load: "+e.message;}
 </script><script type="module">
+import {checkFit} from "./fit.js";
 const $=id=>document.getElementById(id);let L=[];
 try{L=await(await fetch("./magazines.json")).json()}catch{}
 for(const [i,g] of L.entries())$("m").add(new Option(g.name,i));
@@ -26,10 +27,7 @@ if($("m").value==="own"){const t=$("ot").value.toLowerCase().split(",").map(s=>s
 if(!t.length)return say("Add the types they accept.");
 g={name:"this magazine",types:Object.fromEntries(t.map(s=>[s,[0,x]]))}}else g=L[$("m").value];
 if(!(n>0))return say("Add a word count first.");
-const r=g.types[k];
-if(r===undefined)say(`Not a fit: ${g.name} does not list ${k}.`);
-else if(r&&(n<r[0]||n>r[1]))say(`Not a fit: ${n} words is outside their limit (${r[0]?r[0]+" to ":"up to "}${r[1]}).`);
-else say(`Looks eligible for ${g.name} on type and length. Read their full rules before sending.`);
+say(checkFit(g,k,n));
 if(g.note)say(g.note);
 if(g.url){const a=Object.assign(document.createElement("a"),{href:g.url,textContent:`Official guidelines (checked ${g.checked})`,target:"_blank",rel:"noopener"});out.append(a)}};
 </script></body></html>
