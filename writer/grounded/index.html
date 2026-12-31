@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where Does This Go?</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><main>
+<h1>Where Does This Go?</h1><p class="intro">Check if your writing fits a magazine before you submit. Your full text never leaves your hands.</p><h2>Check your piece</h2><p><em>No AI key needed for this check.</em></p>
+<p><select id="k" aria-label="Type of piece"><option>poem</option><option>flash fiction</option><option>short story</option><option>essay</option><option>research paper</option></select>
+<input id="w" type="number" min="1" placeholder="Word count" aria-label="Word count"></p>
+<p><select id="m" aria-label="Magazine"></select></p>
+<p id="own" hidden>Copy these from the magazine’s page: <input id="ot" placeholder="Types, e.g. poem, essay" aria-label="Accepted types"> <input id="ox" type="number" placeholder="Max words" aria-label="Maximum words"></p>
+<p><button id="go" type="button">Check fit</button></p><div id="out" role="status"></div>
+<h2>Example: my own pieces</h2><article><h3>Also Shivering</h3><p>Free verse poem, about 180 words. Themes: death, fear, companionship.</p></article><article><h3>Global Regulatory Challenges of AI in Fintech: A Comparative Analysis</h3><p>Research paper, about 6500 words. Themes: AI regulation, fintech, data privacy.</p></article>
+<h2>Ask the agent</h2><p>Try: <q>Where can a 180-word poem go?</q></p><p id="status" role="status">Connecting…</p>
+<div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="agents"></div><details><summary>AI model settings</summary><div data-ns-slot="settings"></div></details><div data-ns-slot="chat"></div></div>
+</main><script type="module">
+const s=document.getElementById("status"),base=new URL("./",location.href).href;
+try{const {boot}=await import("./runtime/index.js");await boot("#agent-app",{originUrl:base,sandboxWorkerUrl:base+"runtime/sandbox-worker.js"});s.textContent="Agent ready. Add your key in AI model settings if asked.";}
+catch(e){console.error(e);s.textContent="The agent could not load: "+e.message;}
+</script><script type="module">
+import {checkFit} from "./fit.js";
+const $=id=>document.getElementById(id);let L=[];
+try{L=await(await fetch("./magazines.json")).json()}catch{}
+for(const [i,g] of L.entries())$("m").add(new Option(g.name,i));
+$("m").add(new Option("My own rules","own"));
+const own=()=>$("own").hidden=$("m").value!=="own";$("m").onchange=own;own();
+$("go").onclick=()=>{const out=$("out"),n=Number($("w").value),k=$("k").value;out.textContent="";
+const say=t=>out.append(Object.assign(document.createElement("p"),{textContent:t}));
+let g;
+if($("m").value==="own"){const t=$("ot").value.toLowerCase().split(",").map(s=>s.trim()).filter(Boolean),x=Number($("ox").value)||Infinity;
+if(!t.length)return say("Add the types they accept.");
+g={name:"this magazine",types:Object.fromEntries(t.map(s=>[s,[0,x]]))}}else g=L[$("m").value];
+if(!(n>0))return say("Add a word count first.");
+say(checkFit(g,k,n));
+if(g.note)say(g.note);
+if(g.url){const a=Object.assign(document.createElement("a"),{href:g.url,textContent:`Official guidelines (checked ${g.checked})`,target:"_blank",rel:"noopener"});out.append(a)}};
+</script></body></html>
